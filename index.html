@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>everywhere</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        margin: 0;
+        height: 100dvh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 12px;
+        background: #111;
+        color: #aaa;
+        font:
+          13px ui-monospace,
+          monospace;
+      }
+      #backdrop {
+        position: absolute;
+        width: 432px;
+        height: 768px;
+        visibility: hidden;
+      }
+      canvas#screen {
+        height: calc(100dvh - 76px);
+        aspect-ratio: 9 / 16;
+        border-radius: 10px;
+      }
+      #controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        height: 24px;
+      }
+      #seek {
+        flex: 1;
+        accent-color: #2f86ff;
+      }
+      #error {
+        max-width: 60ch;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="backdrop"></div>
+    <canvas id="screen" width="1080" height="1920"></canvas>
+    <div id="controls"></div>
+    <script type="module" src="/src/stage/main.ts"></script>
+  </body>
+</html>

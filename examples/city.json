@@ -1,0 +1,27 @@
+{
+  "$schema": "../trip.schema.json",
+  "title": ["Everywhere I went", "in 2026", "(works from home)"],
+  "label": "Barcelona, Spain",
+  "home": "home",
+  "stops": [
+    "coffee",
+    "home",
+    "coffee",
+    "gym",
+    "home",
+    "dentist",
+    "coffee",
+    "home",
+    "coffee",
+    "dentist",
+    "home",
+    "coffee",
+    "home"
+  ],
+  "places": {
+    "home": { "name": "Home", "at": [2.15, 41.4], "country": "es" },
+    "coffee": { "name": "Same coffee shop", "at": [2.1822, 41.3853], "country": "es" },
+    "gym": { "name": "The gym (once)", "at": [2.2045, 41.4011], "country": "es" },
+    "dentist": { "name": "Dentist", "at": [2.1438, 41.3792], "country": "es" }
+  }
+}

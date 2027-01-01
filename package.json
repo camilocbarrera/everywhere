@@ -1,0 +1,45 @@
+{
+  "name": "everywhere",
+  "version": "0.1.0",
+  "description": "Every place you went this year, as a vertical film. Your agent finds the trips, this draws them.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "everywhere": "./cli.ts"
+  },
+  "scripts": {
+    "preview": "node cli.ts preview",
+    "check": "node cli.ts check",
+    "stills": "node cli.ts stills",
+    "render": "node cli.ts render",
+    "beat": "node cli.ts beat",
+    "test": "node --test",
+    "typecheck": "tsc",
+    "data": "node scripts/airports.ts && node scripts/schema.ts"
+  },
+  "prettier": {
+    "printWidth": 110
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.2",
+    "@fontsource/sofia-sans-condensed": "^6.0.1",
+    "flag-icons": "^7.10.0",
+    "maplibre-gl": "^6.23.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0",
+    "vite": "^8.4.6",
+    "world-atlas": "^2.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^7.1.2"
+  }
+}

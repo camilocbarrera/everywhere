@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "What the film opens with, one string per line"
+    },
+    "lang": {
+      "default": "en",
+      "description": "Language of country names and numbers, like “es” or “pt-BR”",
+      "type": "string"
+    },
+    "label": {
+      "description": "Shown as the globe falls. Defaults to the city and country of home",
+      "type": "string"
+    },
+    "home": {
+      "type": "string",
+      "description": "Where the film takes off: an IATA code or a key of places"
+    },
+    "stops": {
+      "minItems": 1,
+      "maxItems": 80,
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Every landing in order, returns included: IATA codes or keys of places"
+    },
+    "places": {
+      "default": {},
+      "description": "Places without an airport, or new names for the ones that have one. “at” is [lng, lat]",
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "at": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              {
+                "type": "number",
+                "minimum": -85,
+                "maximum": 85
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "opening": {
+      "description": "Up to four photos or videos, shown before the globe",
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "from": {
+                "default": 0,
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "file"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "song": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "bpm": {
+          "default": 148,
+          "type": "number",
+          "minimum": 50,
+          "maximum": 220
+        },
+        "drop": {
+          "default": 0,
+          "description": "Second of the song where the globe should start to fall",
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "units": {
+      "default": "km",
+      "type": "string",
+      "enum": [
+        "km",
+        "mi"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "home",
+    "stops"
+  ],
+  "additionalProperties": false
+}

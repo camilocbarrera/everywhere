@@ -1,0 +1,9 @@
+node_modules
+.DS_Store
+
+# Yours, not the repo's: where you went, your photos, your song, your film.
+/trip.json
+/trips
+/media
+/out
+/.cache

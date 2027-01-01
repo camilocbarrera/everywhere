@@ -1,0 +1,6 @@
+{
+  "$schema": "../trip.schema.json",
+  "title": ["Everywhere I went", "in 2026"],
+  "home": "LIS",
+  "stops": ["CDG", "LIS", "JFK", "SFO", "MEX", "GRU", "LIS", "RAK", "LIS", "IST", "NRT", "SYD", "SIN", "LIS"]
+}
